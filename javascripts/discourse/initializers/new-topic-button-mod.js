@@ -20,9 +20,9 @@ const newTopicButton = (api) => {
     categoryTexts[item[0]] = item[1];
   });
 
-  api.registerValueTransformer("create-topic-label", ({ value, context }) => {
+  api.registerValueTransformer("create-topic-label", ({ context }) => {
     const text = categoryTexts[categorySlugPath(context.category)];
-    return text ? themePrefix(text) : value;
+    return text ? themePrefix(text) : "topic.create";
   });
 };
 
